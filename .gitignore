@@ -5,4 +5,5 @@ __pycache__/
 .pytest_cache/
 evidence/precheck_result_*.json
 *.log
+!verification/vitest_final.log
 .playwright-cli/

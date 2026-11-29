@@ -1,0 +1,58 @@
+Public GitHub repository (anonymously retrievable): https://github.com/Michaelyi07/ai-adoption-panel-s3-dash-016
+Delivery commit: @HEAD@ (@HEAD7@, pushed 2026-11-29). Default branch: master.
+
+# AI Adoption Rate Panel — delivery summary
+
+React 18 + TypeScript (strict) + ECharts + TDesign panel for the management dashboard: per-function table (output count, adoption-rate bar with threshold line, revision volume, main rejection reasons), low-adoption alert badge with the fixed notice, monthly adoption-rate trend lines (top 6 by output, remainder merged into an "other" series, end-of-line name labels), rejection-reason bar chart. All interface data served by mocks per the order's interface-stub rule.
+
+## Files named in this text (all present in the repo, verifiable via git ls-files)
+
+- src/AdoptionPanel.tsx — panel entry + loading/empty/error/ready state machine
+- src/components/FunctionTable.tsx — the per-function table; renders the TDesign Tag warning badge plus the fixed notice line exactly when the row is flagged low adoption
+- src/components/AdoptionTrend.tsx — monthly trend multi-line chart with threshold markLine
+- src/components/RejectionReasonChart.tsx — rejection-reason bar chart
+- src/splitTrendSeries.ts — pure merge function
+- src/mocks/aggregation.ts — mock of the aggregation interface
+- src/types.ts — contract types
+- tests/splitTrendSeries.test.ts, tests/AdoptionPanel.test.tsx — unit/component tests
+- verification/VERIFICATION.md, verification/vitest_final.log — real run logs
+- evidence/panel_full.png — screenshot (low-adoption alert visible)
+- README.md — run/test instructions and integration points
+
+## Acceptance criteria mapping
+
+1. "The Low Adoption Alert logo is visible in the screenshot" — evidence/panel_full.png shows the "低采纳" warning Tag on the flagged rows (AI 识图, AI 标语) together with the notice line 采纳率连续 2 个月低于阈值，需改进或下线评估. Component tests assert the badge and that exact notice text render when the flag is set, and nothing renders for unflagged rows (tests/AdoptionPanel.test.tsx, "AC1" describe block).
+
+2. "When there are more than 6 features, the excess parts are merged into 'others' (unit tests)" — src/splitTrendSeries.ts ranks functions by output count (ties broken by name ascending), keeps the top 6 as named lines and merges the rest into one series named 其他: per-month outputCount is the sum of the dropped rows and adoptionRate is the output-weighted average. tests/splitTrendSeries.test.ts covers: 6 functions -> no other series; 8 functions -> 6 named + one merged series whose per-month values equal the sum of the dropped two (asserted per month: month 1 output 5, weighted rate 0.28; month 2 output 3, weighted rate 0.3333...); tie at the cut boundary keeps the lower name; zero-output dropped rows produce rate 0 (no division by zero); a dropped series missing a month contributes 0 for that month.
+
+3. "The threshold line position is consistent with the threshold value returned by the interface (unit test)" — the markLine data point reads its position from the interface-returned threshold field, never a hardcoded constant: AdoptionTrend.tsx passes `yAxis: threshold` (panel-level) and FunctionTable.tsx passes `xAxis: fn.threshold` (per-row). tests/AdoptionPanel.test.tsx mocks the echarts instance, captures every setOption call and asserts the real chart options: with interface threshold stubbed to 0.30 the captured markLine contains {yAxis: 0.3}; with 0.40 it contains {yAxis: 0.4} and no longer contains {yAxis: 0.3}; per-row thresholds 0.35/0.25 are asserted as {xAxis: 0.35}/{xAxis: 0.25}. Deleting the threshold wiring or hardcoding 0.3 turns these tests red.
+
+## Verification record (real commands and raw output)
+
+Environment: Windows 11 x64, Node v22.22.2, npm 10.9.7, TypeScript 5.9.3, React 18.3.1, tdesign-react 1.18.6, ECharts 5.5.x, vitest 1.6.1 (jsdom). All dependencies installed locally from npm; no third-party SDK transmits data abroad; no keys (frontend-only, mock data).
+
+`npm run typecheck` (tsc -p tsconfig.json --noEmit, strict):
+
+```
+TSC_OK 2026-11-29T01:05:20Z
+```
+
+`npm test` (vitest run):
+
+```
+ Test Files  2 passed (2)
+      Tests  18 passed (18)
+   Start at  09:04:04
+   Duration  62.18s (transform 13.59s, setup 5.55s, collect 53.37s, tests 369ms, environment 9.09s, prepare 1.51s)
+```
+
+Full raw log: verification/vitest_final.log (committed at @HEAD7@). The 18 tests include the AC mappings above plus the state machine (loading/empty/error/ready), end-of-line label assertion (endLabel.show on captured options) and per-cell table value assertions (output count, revision volume, rejection reasons).
+
+`npx vite build` succeeds (demo page used for the screenshot; screenshot taken with Playwright-driven Chromium at 1280x1700).
+
+## Integration points (per the order's interface-stub rule)
+
+- Aggregation interface: mock at src/mocks/aggregation.ts (shape documented in src/types.ts). Real wiring swaps the `defaultFetch` in src/AdoptionPanel.tsx or passes a `fetchData` prop.
+- Workbench framework: the panel is a self-contained React component; mount `<AdoptionPanel />` inside the workbench layout.
+
+All data in mocks and screenshots is fictional; no customer name appears in the deliverable.

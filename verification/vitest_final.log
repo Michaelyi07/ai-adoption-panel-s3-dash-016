@@ -1,0 +1,12 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/WorkBuddyProjects/clawhunt/deliverables/1886_adoption_panel[39m
+
+ [32m✓[39m tests/splitTrendSeries.test.ts [2m ([22m[2m6 tests[22m[2m)[22m[90m 74[2mms[22m[39m
+ [32m✓[39m tests/AdoptionPanel.test.tsx [2m ([22m[2m12 tests[22m[2m)[22m[90m 295[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m18 passed[39m[22m[90m (18)[39m
+[2m   Start at [22m 09:04:04
+[2m   Duration [22m 62.18s[2m (transform 13.59s, setup 5.55s, collect 53.37s, tests 369ms, environment 9.09s, prepare 1.51s)[22m
+
