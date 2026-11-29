@@ -1,0 +1,26 @@
+{
+  "name": "ai-adoption-panel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI adoption rate panel: function table with threshold bars, low-adoption alerts, monthly trend lines (top-6 + other merge), rejection-reason chart. Mocked data.",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "echarts": "^5.5.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.4.0",
+    "@testing-library/react": "^15.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "jsdom": "^24.0.0",
+    "typescript": "^5.4.0",
+    "vite": "^8.3.2",
+    "vitest": "^1.6.0"
+  }
+}
