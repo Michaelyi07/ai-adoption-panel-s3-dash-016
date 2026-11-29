@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { Tag, Tooltip } from 'tdesign-react';
 import type { AiFunctionRow, RejectionReason } from '../types';
 import { useECharts } from '../useECharts';
 
@@ -65,14 +66,16 @@ function FunctionTableRow({ fn }: { fn: AiFunctionRow }) {
       <td>
         <span className="fn-name">{fn.name}</span>
         {fn.lowAdoption && (
-          <span
-            data-testid={`low-adoption-badge-${fn.id}`}
-            role="img"
-            aria-label="低采纳提示"
-            className="low-adoption-badge"
-          >
-            ⚠ 低采纳
-          </span>
+          <Tooltip content={LOW_ADOPTION_NOTICE}>
+            <Tag
+              data-testid={`low-adoption-badge-${fn.id}`}
+              theme="warning"
+              variant="light-outline"
+              icon={<span aria-hidden>⚠</span>}
+            >
+              低采纳
+            </Tag>
+          </Tooltip>
         )}
         {fn.lowAdoption && <div className="low-adoption-notice">{LOW_ADOPTION_NOTICE}</div>}
       </td>

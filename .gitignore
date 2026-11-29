@@ -1,6 +1,8 @@
 node_modules/
+dist/
 __pycache__/
 *.pyc
 .pytest_cache/
 evidence/precheck_result_*.json
 *.log
+.playwright-cli/

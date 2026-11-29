@@ -2,23 +2,37 @@ import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
 import { afterEach, vi } from 'vitest';
 
-// jsdom lacks canvas; ECharts init would fail. Stub echarts to a no-op mock
-// so component tests assert React-level behavior (data attributes, badge
-// rendering); chart-option correctness is covered by pure-function tests
-// and the markLine data flow asserted via data-threshold attributes.
-vi.mock('echarts', () => {
-  const setOption = vi.fn();
+// jsdom lacks canvas; ECharts init would fail. Stub echarts, capturing every
+// setOption call so tests can assert the real chart options (markLine y
+// position = interface threshold) rather than only React-level attributes.
+const setOptionCalls: unknown[] = [];
+const instances: Array<{ setOption: (options: unknown) => void; dispose: () => void; resize: () => void }> = [];
+
+function makeInstance() {
   const instance = {
-    setOption,
-    dispose: vi.fn(),
-    resize: vi.fn(),
+    setOption: (options: unknown) => {
+      setOptionCalls.push(options);
+    },
+    dispose: () => {},
+    resize: () => {},
   };
-  return {
-    init: vi.fn(() => instance),
-    __mockInstance: instance,
-  };
-});
+  instances.push(instance);
+  return instance;
+}
+
+vi.mock('echarts', () => ({
+  init: vi.fn(() => makeInstance()),
+  // test helpers
+  __instances: instances,
+  __setOptionCalls: setOptionCalls,
+  __reset: () => {
+    setOptionCalls.length = 0;
+    instances.length = 0;
+  },
+}));
 
 afterEach(() => {
   cleanup();
+  setOptionCalls.length = 0;
+  instances.length = 0;
 });

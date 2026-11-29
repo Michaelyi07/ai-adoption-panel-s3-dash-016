@@ -11,7 +11,8 @@ npm test            # vitest 单元/组件测试（jsdom）
 npm run dev         # 启动演示页（Vite 默认地址，见终端输出；截图来源）
 ```
 
-环境：Node ≥18，无其他系统依赖。ECharts 从 npm 安装本地打包，无境外数据回传 SDK。
+环境：Node ≥18，无其他系统依赖。UI 组件按工作台统一技术约定使用 TDesign（tdesign-react）；
+ECharts 从 npm 安装本地打包，无境外数据回传 SDK。
 
 ## 与其他工单的对接点
 
@@ -26,7 +27,7 @@ npm run dev         # 启动演示页（Vite 默认地址，见终端输出；�
 | 文件 | 职责 |
 |---|---|
 | `src/AdoptionPanel.tsx` | 面板入口 + loading/empty/error/ready 状态机 |
-| `src/components/FunctionTable.tsx` | 按功能表格：输出数、采纳率条形（含阈值 markLine）、修改幅度、主要驳回原因；低采纳徽标与固定提示文案 |
+| `src/components/FunctionTable.tsx` | 按功能表格：输出数、采纳率条形（含阈值 markLine）、修改幅度、主要驳回原因；低采纳徽标（TDesign Tag）与固定提示文案 |
 | `src/components/AdoptionTrend.tsx` | 月度趋势多折线：top-6 具名 + 「其他」合并，线尾名称标签，阈值参考线（y 位置读接口 threshold 字段） |
 | `src/components/RejectionReasonChart.tsx` | 驳回原因条形图（跨功能聚合） |
 | `src/splitTrendSeries.ts` | 纯函数：按输出数排名取 top6，其余按月求和合并为「其他」（输出加权采纳率），输出数并列按名称升序 tie-break |
