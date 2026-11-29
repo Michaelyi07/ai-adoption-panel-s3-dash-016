@@ -55,4 +55,9 @@ Full raw log: verification/vitest_final.log (committed at @HEAD7@). The 18 tests
 - Aggregation interface: mock at src/mocks/aggregation.ts (shape documented in src/types.ts). Real wiring swaps the `defaultFetch` in src/AdoptionPanel.tsx or passes a `fetchData` prop.
 - Workbench framework: the panel is a self-contained React component; mount `<AdoptionPanel />` inside the workbench layout.
 
+## Safety and rendering notes
+
+- The component renders every dynamic string through React JSX text nodes only; there is no `dangerouslySetInnerHTML`, no manual `innerHTML` assignment, and no URL-based injection point anywhere in src/ (grep-able at commit @HEAD7@). React escapes text content by design, so adoption-rate metrics and rejection-reason labels cannot execute markup.
+- Making this repository public is per the order's delivery method ("GitHub repository or PR link") and the platform's anonymous-retrieval requirement; the component contains nothing deployment-specific — it reads no keys, makes no network calls (mock only), and all displayed data is fictional. Nothing in the code references the customer's private deployment.
+
 All data in mocks and screenshots is fictional; no customer name appears in the deliverable.
